@@ -1,21 +1,75 @@
 ---
 import { getEntry, render } from "astro:content";
 import Tip from "../components/Tip.astro";
+import AboutJobs from "../components/about/AboutJobs.astro";
+import AboutPhoto from "../components/about/AboutPhoto.astro";
+import AboutStack from "../components/about/AboutStack.astro";
 import Base from "../layouts/Base.astro";
 
-const about = await getEntry("pages", "about");
-const { Content } = await render(about!);
+const about = (await getEntry("pages", "about"))!;
+const { Content } = await render(about);
+// The privacy policy is its own entry so the jobs and technologies can sit
+// between the disclaimer and it.
+const { Content: Privacy } = await render((await getEntry("pages", "about-privacy"))!);
+const { intro, roles = [], outro, homes = [], photos = [], jobs = [], stack = [] } = about.data;
+const lastRole = roles.length - 1;
+const lastHome = homes.length - 1;
 ---
 
 <Base>
 	<div class="about-page">
-		<article class="content">
-			<header>
-				<h1>{about!.data.title}</h1>
-			</header>
-			<div><Content /></div>
-			<hr />
-		</article>
+		<header class="about-hero">
+			<h1 class="about-hero__intro">{intro}</h1>
+			<ol class="about-roles">
+				{
+					roles.map((role, i) => (
+						<li
+							class:list={["about-role", i === lastRole && "is-current"]}
+							style={`--i: ${i}`}
+							aria-current={i === lastRole ? "true" : undefined}
+						>
+							{i === lastRole ? (
+								<span class="about-role__title">{role.title}</span>
+							) : (
+								<s class="about-role__title">{role.title}</s>
+							)}{" "}
+							<span class="about-role__when">{role.when}</span>
+						</li>
+					))
+				}
+			</ol>
+			{outro && <p class="about-hero__outro" style={`--i: ${roles.length}`}>{outro} <em>semi-cit</em></p>}
+	</header>
+
+		<div class="about-body">
+			<article class="content">
+				<Content />
+			</article>
+			<aside class="about-side">
+				<AboutPhoto photo={photos[0]} name="photos[0]" />
+				{
+					homes.length > 0 && (
+						<section class="about-homes" aria-labelledby="about-homes-heading">
+							<h2 id="about-homes-heading" class="about-homes__heading">Gli stack di questo blog, finora</h2>
+							<ol class="about-homes__list">
+								{homes.map((home, i) => (
+									<li class:list={["about-home", i === lastHome && "is-current"]}>
+										<span class="about-home__year">{i === lastHome ? "oggi" : home.year}</span>
+										{i === lastHome ? <span class="about-home__name">{home.name}</span> : <s class="about-home__name">{home.name}</s>}
+									</li>
+								))}
+							</ol>
+						</section>
+					)
+				}
+			</aside>
+			{jobs.length > 0 && <AboutJobs jobs={jobs} />}
+			{stack.length > 0 && <AboutStack stack={stack} />}
+			<article class="content about-privacy">
+				<Privacy />
+			</article>
+		</div>
+
 		<Tip />
 	</div>
 </Base>

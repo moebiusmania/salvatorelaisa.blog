@@ -58,6 +58,27 @@ const pages = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		sections: z.array(section).optional(),
+		// /about hero and blog history: the last entry of each list is the current one.
+		intro: z.string().optional(),
+		roles: z.array(z.object({ title: z.string(), when: z.string() })).optional(),
+		outro: z.string().optional(),
+		homes: z.array(z.object({ name: z.string(), year: z.string() })).optional(),
+		photos: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() })).optional(),
+		// Workplaces, oldest first; a job without `to` is the current one.
+		jobs: z
+			.array(
+				z.object({
+					company: z.string(),
+					from: z.number().int(),
+					to: z.number().int().optional(),
+					url: z.string().optional(),
+					summary: z.string().optional(),
+					titles: z.array(z.object({ title: z.string(), from: z.number().int().optional() })).optional(),
+				}),
+			)
+			.optional(),
+		// Technologies; `current: false` ones are crossed out.
+		stack: z.array(z.object({ name: z.string(), current: z.boolean().default(true) })).optional(),
 	}),
 });
 

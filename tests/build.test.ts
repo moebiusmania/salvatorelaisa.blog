@@ -152,18 +152,23 @@ describe("site build", () => {
 		expect(html).toContain('href="/downloads/demo/snow-fall.html"');
 	});
 
-	it("renders the blocks of the about page", async () => {
+	it("renders the about page", async () => {
 		const html = await read("/about/index.html");
 
-		expect(html.match(/class="about-milestone"/g)).toHaveLength(5);
-		expect(html).toContain('<aside class="callout callout--disclaimer">');
-		expect(html).toContain('<aside class="callout callout--privacy">');
-		expect(html).toContain("Tech Lead / Engineering Manager");
+		expect(html.match(/<li class="about-role[ "]/g)).toHaveLength(5);
+		expect(html.match(/<s class="about-role__title"/g)).toHaveLength(4);
+		expect(html).toContain("il tech lead / engineering manager");
+		expect(html.match(/<s class="about-home__name"/g)?.length).toBeGreaterThan(0);
+		expect(html).toContain('<h2 id="disclaimer">');
+		expect(html.indexOf('id="disclaimer"')).toBeLessThan(html.indexOf('class="about-jobs"'));
+		expect(html.indexOf('class="about-stack"')).toBeLessThan(html.indexOf('id="privacy-policy"'));
+		expect(html.match(/<details class="about-job[ "]/g)?.length).toBeGreaterThan(0);
+		expect(html.match(/<details class="about-job is-current" open>/g)).toHaveLength(1);
+		expect(html).toContain('x-data="aboutStack"');
 		expect(html).toContain("<strong>non</strong>");
-		expect(html).not.toContain("::");
 
 		const href = html.match(/href="(\/assets\/[^"]+\.css)"/)?.[1];
-		expect(await read(href as string)).toContain(".about-milestone__marker");
+		expect(await read(href as string)).toContain(".about-role__when");
 	});
 
 	it("loads no htmx", async () => {

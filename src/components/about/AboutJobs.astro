@@ -1,0 +1,88 @@
+---
+// Workplaces, oldest first, one row each: years, company and latest title stay
+// together, with a thin bar placing the job on the whole career. Each row is a
+// native <details> that opens on the full title history and the summary; the
+// current job starts open. A job with nothing more to tell than its company is
+// a plain row with the same layout. No JavaScript involved.
+interface Job {
+	company: string;
+	from: number;
+	to?: number;
+	url?: string;
+	summary?: string;
+	titles?: { title: string; from?: number }[];
+}
+
+interface Props {
+	jobs: Job[];
+}
+
+const { jobs } = Astro.props;
+const now = new Date().getFullYear();
+const first = Math.min(...jobs.map((job) => job.from));
+const span = now + 1 - first;
+const current = jobs.length - 1;
+
+const percent = (year: number): string => `${((year - first) / span) * 100}%`;
+const period = (job: Job): string => `${job.from}–${job.to ?? "oggi"}`;
+---
+
+<section class="about-jobs" aria-labelledby="about-jobs-heading">
+	<h2 id="about-jobs-heading">Dove ho lavorato</h2>
+
+	<ol class="about-jobs__list">
+		{
+			jobs.map((job, i) => {
+				const titles = job.titles ?? [];
+				const latest = titles[titles.length - 1];
+				const head = (
+					<>
+						<span class="about-job__period">{period(job)}</span>
+						<span class="about-job__head">
+							<span class="about-job__company">{job.company}</span>
+							{latest && (
+								<>
+									{" "}
+									<span class="about-job__title">{latest.title}</span>
+								</>
+							)}
+						</span>
+						<span
+							class="about-job__track"
+							style={`--from: ${percent(job.from)}; --to: ${percent(job.to ?? now + 1)}`}
+							aria-hidden="true"
+						/>
+					</>
+				);
+				const expandable = titles.length > 0 || job.summary || job.url;
+				return (
+					<li>
+						{expandable ? (
+							<details class:list={["about-job", i === current && "is-current"]} open={i === current}>
+								<summary class="about-job__summary">{head}</summary>
+								<div class="about-job__details">
+									{titles.length > 0 && (
+										<ol class="about-job__titles">
+											{titles.map((title, t) => (
+												<li>
+													<span class="about-job__year">{title.from ?? job.from}</span>
+													{t === titles.length - 1 ? <strong>{title.title}</strong> : <s>{title.title}</s>}
+												</li>
+											))}
+										</ol>
+									)}
+									{job.summary && <p class="about-job__text">{job.summary}</p>}
+									{job.url && <a class="about-job__link" href={job.url}>Sito di {job.company}</a>}
+								</div>
+							</details>
+						) : (
+							<div class:list={["about-job", i === current && "is-current"]}>
+								<div class="about-job__summary is-static">{head}</div>
+							</div>
+						)}
+					</li>
+				);
+			})
+		}
+	</ol>
+</section>

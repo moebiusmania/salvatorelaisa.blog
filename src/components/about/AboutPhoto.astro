@@ -1,0 +1,26 @@
+---
+// A photo slot of the about page. Without a photo it renders nothing, except in
+// the dev server, where a dashed frame shows the space waiting to be filled.
+interface Props {
+	photo?: { src: string; alt: string; caption?: string };
+	name: string;
+	class?: string;
+}
+
+const { photo, name, class: className } = Astro.props;
+---
+
+{
+	photo ? (
+		<figure class:list={["about-photo", className]}>
+			<img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+			{photo.caption && <figcaption>{photo.caption}</figcaption>}
+		</figure>
+	) : (
+		import.meta.env.DEV && (
+			<figure class:list={["about-photo", "is-empty", className]} aria-hidden="true">
+				<span>Spazio per una foto: {name} in about.md</span>
+			</figure>
+		)
+	)
+}
