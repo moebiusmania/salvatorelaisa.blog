@@ -32,11 +32,15 @@ const inUse = stack.filter((tech) => tech.current).length;
 	<ul class="about-stack__list">
 		{
 			stack.map((tech) => (
-				<li
-					class:list={["about-tech", !tech.current && "is-past"]}
-					x-show={tech.current ? undefined : "!currentOnly"}
-				>
-					{tech.current ? tech.name : <s>{tech.name}</s>}
+				<li x-show={tech.current ? undefined : "!currentOnly"}>
+					{tech.current ? (
+						tech.name
+					) : (
+						<s>
+							{tech.name}
+							<span class="sr-only"> (in passato)</span>
+						</s>
+					)}
 				</li>
 			))
 		}

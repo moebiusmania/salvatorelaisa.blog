@@ -154,17 +154,35 @@ describe("site build", () => {
 
 	it("renders the about page", async () => {
 		const html = await read("/about/index.html");
+		const { data } = parseMarkdown(await Bun.file("content/pages/about.md").text()) as {
+			data: {
+				roles: unknown[];
+				jobs: { to?: number; titles?: unknown[]; summary?: string; url?: string }[];
+				stack: { current?: boolean }[];
+			};
+		};
+		const count = (pattern: RegExp): number => html.match(pattern)?.length ?? 0;
 
-		expect(html.match(/<li class="about-role[ "]/g)).toHaveLength(5);
-		expect(html.match(/<s class="about-role__title"/g)).toHaveLength(4);
-		expect(html).toContain("il tech lead / engineering manager");
-		expect(html.match(/<s class="about-home__name"/g)?.length).toBeGreaterThan(0);
-		expect(html).toContain('<h2 id="disclaimer">');
-		expect(html.indexOf('id="disclaimer"')).toBeLessThan(html.indexOf('class="about-jobs"'));
-		expect(html.indexOf('class="about-stack"')).toBeLessThan(html.indexOf('id="privacy-policy"'));
-		expect(html.match(/<details class="about-job[ "]/g)?.length).toBeGreaterThan(0);
-		expect(html.match(/<details class="about-job is-current" open>/g)).toHaveLength(1);
+		// Hero: every role, all but the current one struck, plus the full sentence as h1.
+		expect(count(/<li class="about-role[ "]/g)).toBe(data.roles.length);
+		expect(count(/<s class="about-role__title"/g)).toBe(data.roles.length - 1);
+		expect(html).toMatch(/<h1 class="sr-only">Ciao, sono Salvatore e faccio [^<]+<\/h1>/);
+		expect(html).toContain(`<title>${SITE_TITLE} - About</title>`);
+
+		// Jobs: one row each, only the jobs without `to` open.
+		const expandable = data.jobs.filter((job) => job.titles?.length || job.summary || job.url);
+		expect(count(/<details\b[^>]*class="about-job\b/g)).toBe(expandable.length);
+		expect(count(/<details\b[^>]*\bopen\b/g)).toBe(expandable.filter((job) => job.to === undefined).length);
+
+		// Technologies: only the abandoned ones can be hidden; the toggle waits for Alpine.
 		expect(html).toContain('x-data="aboutStack"');
+		expect(count(/x-show="!currentOnly"/g)).toBe(data.stack.filter((tech) => tech.current === false).length);
+		expect(html).toMatch(/<div class="about-stack__filters"[^>]* hidden[ >]/);
+
+		// Order: disclaimer, jobs, technologies, privacy.
+		expect(html.indexOf('id="disclaimer"')).toBeLessThan(html.indexOf('class="about-jobs"'));
+		expect(html.indexOf('class="about-jobs"')).toBeLessThan(html.indexOf('class="about-stack"'));
+		expect(html.indexOf('class="about-stack"')).toBeLessThan(html.indexOf('id="privacy-policy"'));
 		expect(html).toContain("<strong>non</strong>");
 
 		const href = html.match(/href="(\/assets\/[^"]+\.css)"/)?.[1];

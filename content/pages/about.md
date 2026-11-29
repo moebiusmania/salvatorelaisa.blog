@@ -9,17 +9,21 @@ roles:
   - title: il programmatore
     when: poi
   - title: il web designer
-    when: dal 2000
+    when: metà anni 2000
   - title: il frontend developer
     when: poi
   - title: il tech lead / engineering manager
     when: ora
 outro: E chissà cos'altro diventerò in futuro…
-# Photo next to "Perché un blog?", above the blog stacks (only the first is used).
-# Paths are from public/, e.g. /static/about/ritratto.webp.
-photos: []
-# Workplaces, oldest first. A job without `to` is the current one; inside a job
-# every title but the last is crossed out. A title without `from` starts with the job.
+# Photo next to "Perché un blog?", above the blog stacks. Uncomment and set it:
+# the path is from public/, e.g. /static/about/ritratto.webp.
+# photo:
+#   src: /static/about/ritratto.webp
+#   alt: Descrizione della foto
+#   caption: Didascalia facoltativa
+# Workplaces, oldest first. A job without `to` is a current one (it starts
+# open); inside a job every title but the last is crossed out. A title without
+# `from` starts with the job.
 jobs:
   - company: Freelance
     from: 2006
@@ -105,17 +109,17 @@ stack:
 # Stacks this blog has been built with, oldest first; the last is the current one.
 homes:
   - name: WordPress
-    year: "2010"
+    year: 2010
   - name: Ghost
-    year: "2015"
+    year: 2015
   - name: VuePress
-    year: "2018"
+    year: 2018
   - name: Next.js
-    year: "2021"
+    year: 2021
   - name: Nuxt
-    year: "2022"
+    year: 2022
   - name: Astro
-    year: "2026"
+    year: 2026
 ---
 
 ## Perché un blog?

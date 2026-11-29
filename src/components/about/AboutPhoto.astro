@@ -3,11 +3,10 @@
 // the dev server, where a dashed frame shows the space waiting to be filled.
 interface Props {
 	photo?: { src: string; alt: string; caption?: string };
-	name: string;
 	class?: string;
 }
 
-const { photo, name, class: className } = Astro.props;
+const { photo, class: className } = Astro.props;
 ---
 
 {
@@ -19,7 +18,7 @@ const { photo, name, class: className } = Astro.props;
 	) : (
 		import.meta.env.DEV && (
 			<figure class:list={["about-photo", "is-empty", className]} aria-hidden="true">
-				<span>Spazio per una foto: {name} in about.md</span>
+				<span>Spazio per una foto: <code>photo</code> in about.md</span>
 			</figure>
 		)
 	)

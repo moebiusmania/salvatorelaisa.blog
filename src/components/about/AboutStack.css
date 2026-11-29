@@ -27,10 +27,12 @@
 			border-color: var(--secondary);
 		}
 
+		/* Tinted, not filled: text on a --primary fill fails contrast in some
+		   seasonal themes, while body text on a light tint passes in all. */
 		&[aria-pressed="true"] {
 			border-color: var(--primary);
-			background: var(--primary);
-			color: var(--bg);
+			background: color-mix(in srgb, var(--primary) 14%, transparent);
+			color: var(--text-base-content);
 		}
 
 		&:focus-visible {
