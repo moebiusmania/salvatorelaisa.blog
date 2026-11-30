@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!--
+  Demo page for <light-string>, see ../light-string.js.
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;light-string&gt; demo</title>
+<meta name="description" content="Un web component senza dipendenze che appende una fila di lucine natalizie alla pagina: demo dal vivo e istruzioni d'uso.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💡</text></svg>">
+<script type="module" src="../light-string.js"></script>
+<style>
+:root {
+	color-scheme: light dark;
+	--bg: #f8f6f1;
+	--panel: #eef1ea;
+	--ink: #16211c;
+	--muted: #66726b;
+	--border: #dbe1d6;
+	--accent: #c0262d;
+	--pine: #1f6b4a;
+	--code-bg: #16211c;
+	--code-ink: #eef1ea;
+	--light-glow: 4px;
+}
+
+:root[data-theme="dark"] {
+	--bg: #0e191d;
+	--panel: #15252b;
+	--ink: #f4f1ea;
+	--muted: #8ea19a;
+	--border: #273c43;
+	--accent: #ff5a5f;
+	--pine: #5fbf8f;
+	--code-bg: #081013;
+	--code-ink: #dde5e0;
+	--light-wire: #8a9a92;
+	--light-glow: 10px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: var(--bg);
+	color: var(--ink);
+	font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+	transition: background-color 200ms ease, color 200ms ease;
+}
+
+main {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: 4rem 1rem 4rem;
+}
+
+h1 {
+	margin: 0 0 0.25rem;
+	font-size: clamp(2rem, 6vw, 2.75rem);
+	line-height: 1.1;
+}
+
+h1 code {
+	color: var(--accent);
+}
+
+h2 {
+	margin: 2.5rem 0 0.75rem;
+	font-size: 1.25rem;
+}
+
+p {
+	margin: 0 0 1rem;
+}
+
+.lead {
+	color: var(--muted);
+}
+
+a {
+	color: var(--accent);
+}
+
+code {
+	font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	font-size: 0.9em;
+}
+
+pre {
+	margin: 0 0 1rem;
+	padding: 1rem;
+	overflow-x: auto;
+	border-radius: 8px;
+	background-color: var(--code-bg);
+	color: var(--code-ink);
+	font-size: 0.85rem;
+	line-height: 1.5;
+}
+
+/* Controls */
+.panel {
+	display: grid;
+	gap: 1rem;
+	padding: 1.25rem;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background-color: color-mix(in srgb, var(--panel) 85%, transparent);
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+
+.row > label:first-child,
+.row > span:first-child {
+	min-width: 7rem;
+	font-weight: 600;
+}
+
+input[type="range"] {
+	flex: 1;
+	min-width: 10rem;
+	accent-color: var(--accent);
+}
+
+output {
+	min-width: 3.5rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--muted);
+}
+
+.segmented {
+	display: inline-flex;
+	flex-wrap: wrap;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.segmented button {
+	padding: 0.35rem 0.9rem;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+	background-color: var(--accent);
+	color: var(--bg);
+}
+
+.segmented button:focus-visible,
+input:focus-visible,
+.download-button:focus-visible {
+	outline: 2px solid var(--pine);
+	outline-offset: 2px;
+}
+
+.download-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0.75rem 0 1.25rem;
+	padding: 0.55rem 1.1rem;
+	border-radius: 999px;
+	background-color: var(--accent);
+	color: var(--bg);
+	font-weight: 600;
+	text-decoration: none;
+	transition: filter 200ms ease;
+}
+
+.download-button:hover {
+	filter: brightness(1.1);
+}
+
+/* In-flow example: lights draped over a night-time window */
+.window {
+	position: relative;
+	display: grid;
+	place-items: end center;
+	height: 16rem;
+	overflow: hidden;
+	border-radius: 12px;
+	background: linear-gradient(#0b1a2a, #1d3a4f 70%, #2c4f63);
+}
+
+.window light-string {
+	position: absolute;
+	top: 0;
+	left: 0;
+	--light-wire: #2a3a33;
+	--light-glow: 12px;
+}
+
+.window .ground {
+	width: 100%;
+	height: 3.5rem;
+	border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+	background-color: #e8eef0;
+}
+
+.window .tree {
+	position: absolute;
+	bottom: 1.75rem;
+	left: 50%;
+	transform: translateX(-50%);
+	font-size: 4.5rem;
+	line-height: 1;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+th,
+td {
+	padding: 0.5rem 0.5rem 0.5rem 0;
+	border-bottom: 1px solid var(--border);
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	color: var(--muted);
+	font-weight: 600;
+}
+
+footer {
+	margin-top: 3rem;
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.motion-note {
+		display: block !important;
+	}
+}
+
+.motion-note {
+	display: none;
+	padding: 0.75rem 1rem;
+	border-left: 3px solid var(--accent);
+	background-color: var(--panel);
+	font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+<light-string id="lights" fixed></light-string>
+
+<main>
+	<h1><code>&lt;light-string&gt;</code></h1>
+	<a class="download-button" href="../light-string.js" download>
+		<span aria-hidden="true">⬇</span> Scarica light-string.js
+	</a>
+	<p class="lead">
+		Un web component senza dipendenze che appende una fila di lucine
+		natalizie: il filo scende a festoni per tutta la larghezza, le lampadine
+		seguono la curva e brillano solo con CSS. Sono le stesse lucine appese
+		all'header di <a href="https://salvatorelaisa.blog">salvatorelaisa.blog</a>
+		a Natale.
+	</p>
+
+	<p class="motion-note">
+		Il tuo sistema richiede di ridurre le animazioni, quindi le lucine restano
+		accese ma ferme. Disattiva questa impostazione per vederle brillare.
+	</p>
+
+	<h2>Provalo</h2>
+	<div class="panel">
+		<div class="row">
+			<label for="spacing">Distanza</label>
+			<input id="spacing" type="range" min="16" max="120" step="1" value="40">
+			<output id="spacing-value" for="spacing">40 px</output>
+		</div>
+
+		<div class="row">
+			<label for="sag">Festoni</label>
+			<input id="sag" type="range" min="0" max="60" step="1" value="12">
+			<output id="sag-value" for="sag">12 px</output>
+		</div>
+
+		<div class="row">
+			<span>Effetto</span>
+			<div class="segmented" role="group" aria-label="Effetto delle lucine">
+				<button type="button" data-mode="twinkle" aria-pressed="true">Scintillio</button>
+				<button type="button" data-mode="chase" aria-pressed="false">Rincorsa</button>
+				<button type="button" data-mode="steady" aria-pressed="false">Fisse</button>
+			</div>
+		</div>
+
+		<div class="row">
+			<span>Colori</span>
+			<div class="segmented" role="group" aria-label="Colori delle lampadine">
+				<button type="button" data-colors="" aria-pressed="true">Classici</button>
+				<button type="button" data-colors="#ffd98a" aria-pressed="false">Caldi</button>
+				<button type="button" data-colors="#bfe6ff,#ffffff,#7cc4f2" aria-pressed="false">Ghiaccio</button>
+				<button type="button" data-colors="#e5383b,#f4b400" aria-pressed="false">Fuoco</button>
+			</div>
+		</div>
+
+		<div class="row">
+			<span>Pagina</span>
+			<div class="segmented" role="group" aria-label="Tema della pagina">
+				<button type="button" data-theme-choice="light" aria-pressed="true">Chiaro</button>
+				<button type="button" data-theme-choice="dark" aria-pressed="false">Scuro</button>
+			</div>
+		</div>
+	</div>
+
+	<h2>Dentro un box</h2>
+	<p>
+		Senza l'attributo <code>fixed</code> le lucine occupano la larghezza del
+		loro contenitore, come un normale elemento a blocco.
+	</p>
+	<div class="window">
+		<light-string spacing="28" sag="18" mode="chase"></light-string>
+		<span class="tree" aria-hidden="true">🎄</span>
+		<div class="ground"></div>
+	</div>
+
+	<h2>Utilizzo</h2>
+<pre><code>&lt;script type="module" src="light-string.js"&gt;&lt;/script&gt;
+
+&lt;!-- appese in cima alla finestra --&gt;
+&lt;light-string fixed&gt;&lt;/light-string&gt;
+
+&lt;!-- nel flusso della pagina, festoni profondi, luci a rincorsa --&gt;
+&lt;light-string spacing="28" sag="18" mode="chase"&gt;&lt;/light-string&gt;
+
+&lt;!-- lucine calde, senza alone su una pagina chiara --&gt;
+&lt;light-string colors="#ffd98a" style="--light-glow: 0"&gt;&lt;/light-string&gt;</code></pre>
+
+	<table>
+		<thead>
+			<tr><th>Opzione</th><th>Predefinito</th><th>Descrizione</th></tr>
+		</thead>
+		<tbody>
+			<tr><td><code>spacing</code></td><td><code>40</code></td><td>Distanza in pixel fra due lampadine, minimo 16.</td></tr>
+			<tr><td><code>sag</code></td><td><code>12</code></td><td>Quanto scende il filo fra due ganci, da 0 a 60 pixel.</td></tr>
+			<tr><td><code>colors</code></td><td>rosso, verde, oro, azzurro</td><td>Colori delle lampadine separati da virgole, ripetuti in ordine.</td></tr>
+			<tr><td><code>mode</code></td><td><code>twinkle</code></td><td><code>twinkle</code> (ogni lampadina col suo ritmo), <code>chase</code> (a rincorsa) o <code>steady</code> (sempre accese).</td></tr>
+			<tr><td><code>fixed</code></td><td>disattivo</td><td>Appende le lucine in cima alla finestra invece che nel flusso della pagina.</td></tr>
+			<tr><td><code>--light-wire</code></td><td><code>#4a5a52</code></td><td>Colore del filo e dei portalampada.</td></tr>
+			<tr><td><code>--light-glow</code></td><td><code>8px</code></td><td>Ampiezza dell'alone attorno alle lampadine; <code>0</code> lo spegne.</td></tr>
+			<tr><td><code>--light-z-index</code></td><td><code>9999</code></td><td>Ordine di sovrapposizione con <code>fixed</code>.</td></tr>
+		</tbody>
+	</table>
+
+	<p style="margin-top: 1rem">
+		<a href="../light-string.js" download>Scarica light-string.js</a> · Libero da usare e modificare, senza bisogno di citarmi
+	</p>
+
+	<footer>
+		Le lucine ignorano i clic, sono nascoste agli screen reader e rispettano
+		<code>prefers-reduced-motion</code>.
+	</footer>
+</main>
+
+<script type="module">
+const root = document.documentElement;
+const lights = document.getElementById("lights");
+
+// Bind a range input to an attribute of the fixed string.
+const slider = (id, attribute) => {
+	const input = document.getElementById(id);
+	const output = document.getElementById(`${id}-value`);
+	input.addEventListener("input", () => {
+		output.value = `${input.value} px`;
+		lights.setAttribute(attribute, input.value);
+	});
+};
+slider("spacing", "spacing");
+slider("sag", "sag");
+
+// Toggle one button of a segmented group and run its action.
+const segmented = (selector, attribute, apply) => {
+	const buttons = document.querySelectorAll(selector);
+	for (const button of buttons) {
+		button.addEventListener("click", () => {
+			for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+			apply(button.getAttribute(attribute));
+		});
+	}
+};
+
+segmented("[data-mode]", "data-mode", (mode) => lights.setAttribute("mode", mode));
+segmented("[data-colors]", "data-colors", (colors) => {
+	if (colors) lights.setAttribute("colors", colors);
+	else lights.removeAttribute("colors");
+});
+
+const setTheme = (theme) => {
+	root.dataset.theme = theme;
+	for (const button of document.querySelectorAll("[data-theme-choice]")) {
+		button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
+	}
+};
+segmented("[data-theme-choice]", "data-theme-choice", setTheme);
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</body>
+</html>

@@ -13,6 +13,9 @@ sections:
       - title: Snow-fall web component
         badge: Claude
         url: /downloads/demo/snow-fall.html
+      - title: Light-string web component
+        badge: Claude
+        url: /downloads/demo/light-string.html
 ---
 
 Per il periodo natalizio 2026 ho voluto cambiare il tema del blog con qualche piccolo accorgimento.

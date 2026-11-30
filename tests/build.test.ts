@@ -150,6 +150,7 @@ describe("site build", () => {
 
 		expect(html).toContain("Musica/Playlists");
 		expect(html).toContain('href="/downloads/demo/snow-fall.html"');
+		expect(html).toContain('href="/downloads/demo/light-string.html"');
 	});
 
 	it("loads no htmx", async () => {
