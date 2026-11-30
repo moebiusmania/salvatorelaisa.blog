@@ -1,0 +1,48 @@
+---
+// Every technology as one running line of words, the abandoned ones crossed out.
+// The two toggles (Alpine `aboutStack` in client/main.ts) show all of them or only
+// those still in use; they stay `hidden` until Alpine starts, so without
+// JavaScript the whole list simply shows.
+interface Tech {
+	name: string;
+	current: boolean;
+}
+
+interface Props {
+	stack: Tech[];
+}
+
+const { stack } = Astro.props;
+const inUse = stack.filter((tech) => tech.current).length;
+---
+
+<section class="about-stack" aria-labelledby="about-stack-heading" x-data="aboutStack">
+	<h2 id="about-stack-heading">Le tecnologie che ho usato finora</h2>
+	<p class="about-stack__legend">Quelle barrate appartengono ad un glorioso passato...</p>
+
+	<div class="about-stack__filters" role="group" aria-label="Filtra le tecnologie" hidden :hidden="false">
+		<button type="button" aria-pressed="true" :aria-pressed="!currentOnly ? 'true' : 'false'" @click="currentOnly = false">
+			Tutte <span class="about-stack__count">{stack.length}</span>
+		</button>
+		<button type="button" aria-pressed="false" :aria-pressed="currentOnly ? 'true' : 'false'" @click="currentOnly = true">
+			Solo quelle che uso ancora <span class="about-stack__count">{inUse}</span>
+		</button>
+	</div>
+
+	<ul class="about-stack__list">
+		{
+			stack.map((tech) => (
+				<li x-show={tech.current ? undefined : "!currentOnly"}>
+					{tech.current ? (
+						tech.name
+					) : (
+						<s>
+							{tech.name}
+							<span class="sr-only"> (in passato)</span>
+						</s>
+					)}
+				</li>
+			))
+		}
+	</ul>
+</section>

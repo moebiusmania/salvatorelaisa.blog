@@ -208,6 +208,13 @@ Alpine.data("bookshelf", () => ({
 	},
 }));
 
+// --- about --------------------------------------------------------------------
+
+// Technologies: all of them, or only those still in use.
+Alpine.data("aboutStack", () => ({
+	currentOnly: false,
+}));
+
 // --- /now ---------------------------------------------------------------------
 
 Alpine.data("weather", () => ({

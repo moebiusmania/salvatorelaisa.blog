@@ -1,0 +1,201 @@
+.about-jobs__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--border);
+}
+
+.about-jobs__list > li {
+	border-bottom: 1px solid var(--border);
+}
+
+/* <summary> stays a plain block; the grid is on the inner row (Safari). */
+.about-job__summary {
+	display: block;
+	padding: var(--sp-2) 0;
+	list-style: none;
+	cursor: pointer;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&:hover .about-job__company {
+		color: var(--primary);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--primary);
+		outline-offset: 2px;
+	}
+}
+
+/* A row with no details: no pointer, no hover. */
+.about-job__summary.is-static {
+	cursor: default;
+
+	&:hover .about-job__company {
+		color: var(--text-base-content);
+	}
+}
+
+/* Years | company and title | open marker, with the career bar under the text. */
+.about-job__row {
+	display: grid;
+	grid-template-columns: 7rem minmax(0, 1fr) 1.5rem;
+	align-items: baseline;
+	column-gap: var(--sp-2);
+	row-gap: var(--sp-1);
+}
+
+/* A real (aria-hidden) element rather than ::after on <summary>, whose
+   generated text would end up in the row's accessible name. */
+.about-job__marker {
+	grid-column: 3;
+	grid-row: 1;
+	justify-self: end;
+	font-size: 1.25rem;
+	line-height: 1;
+	color: var(--secondary);
+
+	&::before {
+		content: "+";
+	}
+}
+
+.about-job[open] .about-job__marker {
+	color: var(--primary);
+
+	&::before {
+		content: "−";
+	}
+}
+
+.about-job__period {
+	font-size: 0.9375rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--secondary);
+}
+
+.about-job.is-current .about-job__period {
+	color: var(--primary);
+}
+
+.about-job__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var(--sp-2);
+}
+
+.about-job__company {
+	font-family: var(--font-serif);
+	font-size: 1.375rem;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--text-base-content);
+	transition: color 150ms ease;
+}
+
+.about-job__title {
+	font-size: 1rem;
+	color: var(--text);
+}
+
+/* The whole career as a hairline, this job as the filled stretch of it. */
+.about-job__track {
+	grid-column: 2;
+	position: relative;
+	height: 4px;
+	border-radius: 2px;
+	background: var(--bg-neutral);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset-block: 0;
+		left: var(--from);
+		right: calc(100% - var(--to));
+		border-radius: 2px;
+		background: var(--secondary);
+	}
+}
+
+.about-job.is-current .about-job__track::before,
+.about-job[open] .about-job__track::before {
+	background: var(--primary);
+}
+
+.about-job__details {
+	padding: 0 0 var(--sp-3) calc(7rem + var(--sp-2));
+	max-width: calc(40rem + 7rem + var(--sp-2));
+}
+
+.about-job__titles {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	& li {
+		display: grid;
+		grid-template-columns: 3.25rem 1fr;
+		align-items: baseline;
+		padding-block: 0.15rem;
+		font-size: 1.0625rem;
+	}
+
+	& strong {
+		color: var(--text-base-content);
+	}
+}
+
+.about-job__year {
+	font-size: 0.875rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--secondary);
+}
+
+.about-job__text {
+	margin: var(--sp-2) 0 0;
+	font-size: 1.0625rem;
+	line-height: 1.7;
+	color: var(--text);
+}
+
+.about-job__link {
+	display: inline-block;
+	margin-top: var(--sp-1);
+	color: var(--primary);
+}
+
+/* Narrow screens: the years move above the company. */
+@media (max-width: 639px) {
+	.about-job__row {
+		grid-template-columns: minmax(0, 1fr) 1.5rem;
+	}
+
+	.about-job__period {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.about-job__head {
+		grid-column: 1;
+		grid-row: 2;
+	}
+
+	.about-job__marker {
+		grid-column: 2;
+		grid-row: 1 / 3;
+		align-self: center;
+	}
+
+	.about-job__track {
+		grid-column: 1;
+		grid-row: 3;
+	}
+
+	.about-job__details {
+		padding-left: 0;
+	}
+}
