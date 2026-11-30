@@ -16,6 +16,9 @@ sections:
       - title: LoFi Girl | Christmas 2025
         badge: YouTube
         url: https://www.youtube.com/watch?v=7O9jGGm7PlE
+      - title: Popular Christmas Songs Lofi Remix
+        badge: YouTube
+        url: https://www.youtube.com/watch?v=Ru8DQ5f5A6U
   - heading: Video
     icon: 📺
     items:
@@ -31,6 +34,12 @@ sections:
       - title: Light-string web component
         badge: Claude
         url: /downloads/demo/light-string.html
+  - heading: Photo Tips
+    icon: 📷
+    items:
+      - title: Winter Photography Tips
+        badge: 🇬🇧
+        url: https://www.digitalphotomentor.com/winter-holiday-photography-tips/
 ---
 
 Per il periodo natalizio 2026 ho voluto cambiare il tema del blog con qualche piccolo accorgimento.
