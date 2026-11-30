@@ -1,12 +1,27 @@
 ---
 title: Dicembre 2026 🎁
 sections:
+  - heading: Film & Serie TV
+    icon: 🎬
+    items:
+      - title: Una poltrona per due
+        badge: Netflix
+      - title: Die Hard (Trappola di cristallo)
+        badge: Disney+
+      - title: Il Signore degli Anelli - trilogia
+        badge: Prime Video
   - heading: Musica/Playlists
     icon: 🎵
     items:
       - title: LoFi Girl | Christmas 2025
         badge: YouTube
         url: https://www.youtube.com/watch?v=7O9jGGm7PlE
+  - heading: Video
+    icon: 📺
+    items:
+      - title: Only Fire | Christmas Fireplace 4K
+        badge: YouTube
+        url: https://www.youtube.com/watch?v=mpfQE5OXVuk
   - heading: Coding (HTML,CSS,JS)
     icon: 💻
     items:
