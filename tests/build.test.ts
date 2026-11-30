@@ -151,6 +151,15 @@ describe("site build", () => {
 		expect(html).toContain("Musica/Playlists");
 		expect(html).toContain('href="/downloads/demo/snow-fall.html"');
 		expect(html).toContain('href="/downloads/demo/light-string.html"');
+		expect(html).toContain('href="/events/xmas/photo-tips/"');
+	});
+
+	it("renders the xmas photo tips page", async () => {
+		const html = await read("/events/xmas/photo-tips/index.html");
+
+		expect(html).toContain("Foto di Natale con lo smartphone");
+		expect(html.match(/class="photo-tip"/g)?.length).toBe(10);
+		expect(html).toContain('href="/events/xmas/"');
 	});
 
 	it("loads no htmx", async () => {

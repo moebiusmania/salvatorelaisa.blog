@@ -1,0 +1,1429 @@
+/* Photo tips for the xmas season: each tip's viewfinder (PhotoTip.css) holds a
+   tiny scene drawn with CSS, looping from the "before" to the "after" picture.
+   Sizes are in cqw, relative to the viewfinder screen. The scenes are always
+   night shots, so they use fixed colours instead of the page theme. */
+
+.xmas-photo-page {
+	--xp-gold: #ffd46b;
+	--xp-red: #ff6b6b;
+	--xp-ice: #7cc4f2;
+	--xp-focus: #ffd34d;
+	--xp-skyline: polygon(
+		0 45%,
+		7% 45%,
+		7% 22%,
+		15% 22%,
+		15% 52%,
+		22% 52%,
+		22% 12%,
+		26% 0,
+		30% 12%,
+		30% 38%,
+		40% 38%,
+		40% 18%,
+		50% 18%,
+		50% 48%,
+		58% 48%,
+		58% 28%,
+		68% 28%,
+		68% 6%,
+		75% 6%,
+		75% 32%,
+		85% 32%,
+		85% 20%,
+		93% 20%,
+		93% 42%,
+		100% 42%,
+		100% 100%,
+		0 100%
+	);
+}
+
+.content .xp-back {
+	margin-bottom: 0;
+	font-size: 0.95rem;
+}
+
+/* The demo wrapper fills the screen. */
+.xmas-photo-page .vf-screen > div {
+	position: absolute;
+	inset: 0;
+}
+
+.xmas-photo-page .xp-shot {
+	position: absolute;
+	inset: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared pieces: a living room at night…
+ * ------------------------------------------------------------------------ */
+.xp-room {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(60% 70% at 70% 30%, rgba(255, 170, 80, 0.32), transparent 70%),
+		linear-gradient(#2b1912, #120b08);
+}
+
+/* Two offset rows of bulbs read as a drooping garland. */
+.xp-garland {
+	position: absolute;
+	top: 5%;
+	left: 0;
+	right: 0;
+	height: 14%;
+	background:
+		radial-gradient(circle, var(--xp-red) 0 0.9cqw, transparent 1.1cqw) 0 70% / 8cqw 50% repeat-x,
+		radial-gradient(circle, var(--xp-gold) 0 0.9cqw, transparent 1.1cqw) 4cqw 20% / 8cqw 50% repeat-x;
+	filter: drop-shadow(0 0 0.8cqw rgba(255, 200, 120, 0.8));
+}
+
+.xp-tree {
+	position: absolute;
+	bottom: 14%;
+	left: 10%;
+	width: 26cqw;
+	height: 68%;
+	clip-path: polygon(50% 0, 100% 100%, 0 100%);
+	background:
+		radial-gradient(circle, var(--xp-gold) 0 0.7cqw, transparent 0.9cqw) 0 0 / 5cqw 5cqw,
+		radial-gradient(circle, var(--xp-red) 0 0.7cqw, transparent 0.9cqw) 2.5cqw 2.5cqw / 5cqw 5cqw,
+		linear-gradient(#2f8a5e, #174d35);
+}
+
+.xp-table {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 16%;
+	background: linear-gradient(#5a3722, #2e1b10);
+}
+
+/* …and a city skyline. */
+.xp-sky {
+	position: absolute;
+	inset: 0;
+}
+
+.xp-sky-sunset {
+	background: linear-gradient(#e9875a, #f4b877 60%, #f7d6a0);
+}
+
+.xp-sky-blue {
+	background: linear-gradient(#0f2b5c, #2d5aa0 70%, #6a8fc8);
+}
+
+.xp-sky-night {
+	background: linear-gradient(#020409, #0a0f1d);
+}
+
+.xp-skyline,
+.xp-windows {
+	position: absolute;
+	bottom: 18%;
+	left: 0;
+	right: 0;
+	height: 55%;
+	clip-path: var(--xp-skyline);
+}
+
+.xp-skyline {
+	background-color: #0a0f1c;
+}
+
+.xp-windows {
+	background: radial-gradient(rgba(255, 210, 130, 0.95) 0 0.35cqw, transparent 0.45cqw) 0 0 / 2.2cqw 2.6cqw;
+}
+
+.xp-street {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 18%;
+	background: linear-gradient(#1a2130, #0b0f17);
+}
+
+.xp-luminarie {
+	position: absolute;
+	top: 42%;
+	left: 0;
+	right: 0;
+	height: 10%;
+	background:
+		radial-gradient(circle, var(--xp-gold) 0 0.55cqw, transparent 0.75cqw) 0 80% / 5cqw 50% repeat-x,
+		radial-gradient(circle, #fff3d6 0 0.55cqw, transparent 0.75cqw) 2.5cqw 20% / 5cqw 50% repeat-x;
+	filter: drop-shadow(0 0 0.7cqw rgba(255, 210, 130, 0.9));
+}
+
+/* On-screen chips, like the ones a camera app shows. */
+.xp-label {
+	position: absolute;
+	top: 6%;
+	left: 4%;
+	z-index: 5;
+	padding: 0.6cqw 1.6cqw;
+	border-radius: 999px;
+	background-color: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	font-size: 2.6cqw;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.xp-label-bad {
+	opacity: 0;
+	background-color: rgba(170, 30, 40, 0.8);
+}
+
+.xp-label-good {
+	background-color: rgba(30, 110, 70, 0.85);
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. Clean the lens: a smudged, hazy picture, wiped clean.
+ * ------------------------------------------------------------------------ */
+.xp-lens .xp-shot {
+	animation: xp-lens-blur 6s ease-in-out infinite;
+}
+
+.xp-haze {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	background: radial-gradient(circle at 40% 45%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.12) 45%, transparent 75%);
+	animation: xp-lens-haze 6s ease-in-out infinite;
+}
+
+.xp-cloth {
+	position: absolute;
+	top: 8%;
+	left: 0;
+	width: 30cqw;
+	height: 84%;
+	border-radius: 2cqw;
+	background: repeating-linear-gradient(45deg, #cdbb9f 0 0.8cqw, #b9a687 0.8cqw 1.6cqw);
+	box-shadow: 0 1cqw 2cqw rgba(0, 0, 0, 0.4);
+	transform: translateX(-40cqw);
+	animation: xp-lens-cloth 6s ease-in-out infinite;
+}
+
+@keyframes xp-lens-blur {
+	0%,
+	30% {
+		filter: blur(0.6cqw) saturate(0.7);
+	}
+
+	50%,
+	88% {
+		filter: blur(0) saturate(1);
+	}
+
+	100% {
+		filter: blur(0.6cqw) saturate(0.7);
+	}
+}
+
+@keyframes xp-lens-haze {
+	0%,
+	30% {
+		opacity: 1;
+	}
+
+	50%,
+	88% {
+		opacity: 0;
+	}
+
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes xp-lens-cloth {
+	0%,
+	26% {
+		transform: translateX(-40cqw) rotate(-8deg);
+	}
+
+	52%,
+	100% {
+		transform: translateX(110cqw) rotate(8deg);
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. No flash: a flat, pale face on a black background, then the same face
+ *    in the warm light of the room.
+ * ------------------------------------------------------------------------ */
+.xp-person {
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	width: 26cqw;
+	height: 78%;
+	margin-left: -13cqw;
+	filter: brightness(1) saturate(1) drop-shadow(0 0 2.5cqw rgba(255, 170, 80, 0.35));
+	animation: xp-flash-person 8s ease-in-out infinite;
+}
+
+.xp-person::before {
+	content: "";
+	position: absolute;
+	top: 6%;
+	left: 50%;
+	width: 12cqw;
+	height: 14cqw;
+	margin-left: -6cqw;
+	border-radius: 50%;
+	background: radial-gradient(circle at 65% 35%, #f3c39c, #c98a64);
+}
+
+.xp-person::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 48%;
+	border-radius: 12cqw 12cqw 0 0;
+	background: linear-gradient(#b3262d, #7d1a20);
+}
+
+.xp-dark {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	background-color: #000;
+	animation: xp-flash-dark 8s ease-in-out infinite;
+}
+
+.xp-pop {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	background-color: #fff;
+	animation: xp-flash-pop 8s ease-out infinite;
+}
+
+.xp-flash .xp-label-bad {
+	animation: xp-flash-bad 8s ease-in-out infinite;
+}
+
+.xp-flash .xp-label-good {
+	animation: xp-flash-good 8s ease-in-out infinite;
+}
+
+@keyframes xp-flash-pop {
+	0% {
+		opacity: 0;
+	}
+
+	3% {
+		opacity: 1;
+	}
+
+	12%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes xp-flash-dark {
+	0% {
+		opacity: 0;
+	}
+
+	3%,
+	45% {
+		opacity: 0.88;
+	}
+
+	55%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes xp-flash-person {
+	0%,
+	55%,
+	100% {
+		filter: brightness(1) saturate(1) drop-shadow(0 0 2.5cqw rgba(255, 170, 80, 0.35));
+	}
+
+	3%,
+	45% {
+		filter: brightness(1.55) saturate(0.35) drop-shadow(1.5cqw 1cqw 0 rgba(0, 0, 0, 0.85));
+	}
+}
+
+@keyframes xp-flash-bad {
+	0%,
+	3% {
+		opacity: 0;
+	}
+
+	8%,
+	45% {
+		opacity: 1;
+	}
+
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes xp-flash-good {
+	0%,
+	48% {
+		opacity: 0;
+	}
+
+	56%,
+	96% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Tap to focus, then drag the exposure down: the blown-out tree gets its
+ *    colours back.
+ * ------------------------------------------------------------------------ */
+.xp-expo .xp-shot {
+	filter: brightness(1) saturate(1.1);
+	animation: xp-expo-shot 7s ease-in-out infinite;
+}
+
+.xp-tap,
+.xp-focus {
+	position: absolute;
+	top: 55%;
+	left: 23%;
+}
+
+.xp-tap {
+	width: 7cqw;
+	height: 7cqw;
+	margin: -3.5cqw 0 0 -3.5cqw;
+	border: 0.4cqw solid rgba(255, 255, 255, 0.9);
+	border-radius: 50%;
+	opacity: 0;
+	animation: xp-expo-tap 7s ease-out infinite;
+}
+
+.xp-focus {
+	width: 16cqw;
+	height: 16cqw;
+	margin: -8cqw 0 0 -8cqw;
+	border: 0.3cqw solid var(--xp-focus);
+	animation: xp-expo-focus 7s ease-in-out infinite;
+}
+
+/* The exposure slider: a line with a sun on it, next to the focus square. */
+.xp-sun {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: calc(100% + 1.8cqw);
+	width: 0.25cqw;
+	background-color: var(--xp-focus);
+}
+
+.xp-sun::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 2.6cqw;
+	height: 2.6cqw;
+	margin-left: -1.3cqw;
+	border-radius: 50%;
+	background-color: var(--xp-focus);
+	box-shadow: 0 0 0 0.5cqw #0b0f14;
+	transform: translateY(11cqw);
+	animation: xp-expo-sun 7s ease-in-out infinite;
+}
+
+@keyframes xp-expo-shot {
+	0%,
+	40% {
+		filter: brightness(1.9) saturate(0.45);
+	}
+
+	68%,
+	92% {
+		filter: brightness(1) saturate(1.1);
+	}
+
+	100% {
+		filter: brightness(1.9) saturate(0.45);
+	}
+}
+
+@keyframes xp-expo-tap {
+	0%,
+	12% {
+		opacity: 0;
+		transform: scale(0.4);
+	}
+
+	18% {
+		opacity: 1;
+		transform: scale(0.8);
+	}
+
+	32%,
+	100% {
+		opacity: 0;
+		transform: scale(1.8);
+	}
+}
+
+@keyframes xp-expo-focus {
+	0%,
+	18% {
+		opacity: 0;
+		transform: scale(1.3);
+	}
+
+	26%,
+	92% {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scale(1);
+	}
+}
+
+@keyframes xp-expo-sun {
+	0%,
+	40% {
+		transform: translateY(1.5cqw);
+	}
+
+	68%,
+	100% {
+		transform: translateY(11cqw);
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Portrait mode: the sharp dots behind the bauble melt into soft discs.
+ * ------------------------------------------------------------------------ */
+.xp-dots {
+	position: absolute;
+	inset: 0;
+}
+
+.xp-dots-sharp {
+	opacity: 0;
+	background:
+		radial-gradient(circle, var(--xp-gold) 0 0.6cqw, transparent 0.8cqw) 0 0 / 11cqw 9cqw,
+		radial-gradient(circle, var(--xp-red) 0 0.6cqw, transparent 0.8cqw) 5cqw 4cqw / 13cqw 11cqw,
+		radial-gradient(circle, var(--xp-ice) 0 0.5cqw, transparent 0.7cqw) 8cqw 2cqw / 17cqw 13cqw;
+	animation: xp-bokeh-sharp 7s ease-in-out infinite;
+}
+
+.xp-dots-soft {
+	background:
+		radial-gradient(circle, rgba(255, 212, 107, 0.5) 0 2.6cqw, transparent 3.2cqw) 0 0 / 11cqw 9cqw,
+		radial-gradient(circle, rgba(255, 107, 107, 0.45) 0 3cqw, transparent 3.6cqw) 5cqw 4cqw / 13cqw 11cqw,
+		radial-gradient(circle, rgba(124, 196, 242, 0.4) 0 2.4cqw, transparent 3cqw) 8cqw 2cqw / 17cqw 13cqw;
+	animation: xp-bokeh-soft 7s ease-in-out infinite;
+}
+
+/* A red bauble on a string, the subject that stays sharp. */
+.xp-bauble {
+	position: absolute;
+	top: 30%;
+	left: 50%;
+	width: 24cqw;
+	height: 24cqw;
+	margin-left: -12cqw;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85) 0 6%, #e23744 28%, #7a0f19 100%);
+	box-shadow: 0 0 3cqw rgba(255, 170, 80, 0.3);
+}
+
+.xp-bauble::before {
+	content: "";
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	width: 5cqw;
+	height: 2.6cqw;
+	margin-left: -2.5cqw;
+	border-radius: 0.6cqw 0.6cqw 0 0;
+	background: linear-gradient(90deg, #a77b1c, #f2c14e, #a77b1c);
+}
+
+.xp-bauble::after {
+	content: "";
+	position: absolute;
+	bottom: calc(100% + 2.6cqw);
+	left: 50%;
+	width: 0.25cqw;
+	height: 20cqw;
+	background-color: rgba(255, 255, 255, 0.5);
+}
+
+.xp-label-mode {
+	top: auto;
+	bottom: 6%;
+	left: 50%;
+	color: var(--xp-focus);
+	transform: translateX(-50%);
+	animation: xp-bokeh-mode 7s ease-in-out infinite;
+}
+
+@keyframes xp-bokeh-sharp {
+	0%,
+	30% {
+		opacity: 1;
+	}
+
+	48%,
+	90% {
+		opacity: 0;
+	}
+
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes xp-bokeh-soft {
+	0%,
+	30% {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+
+	48%,
+	90% {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+}
+
+@keyframes xp-bokeh-mode {
+	0%,
+	30% {
+		color: #fff;
+	}
+
+	40%,
+	92% {
+		color: var(--xp-focus);
+	}
+
+	100% {
+		color: #fff;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Burst: two glasses clink while a stack of shots piles up.
+ * ------------------------------------------------------------------------ */
+.xp-glass {
+	position: absolute;
+	bottom: 14%;
+	width: 8cqw;
+	height: 30cqw;
+	/* The foot of the flute. */
+	background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) 50% 100% / 70% 0.5cqw no-repeat;
+}
+
+.xp-glass::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 60%;
+	border: 0.3cqw solid rgba(255, 255, 255, 0.6);
+	border-top: 0;
+	border-radius: 0 0 45% 45% / 0 0 60% 60%;
+	background: linear-gradient(transparent 0 18%, #f2c14e 18%, #d9a52d);
+}
+
+.xp-glass::after {
+	content: "";
+	position: absolute;
+	top: 60%;
+	left: 50%;
+	width: 0.5cqw;
+	height: 40%;
+	margin-left: -0.25cqw;
+	background-color: rgba(255, 255, 255, 0.6);
+}
+
+.xp-glass-left {
+	left: 34%;
+	transform-origin: 50% 100%;
+	transform: translateX(4cqw) rotate(14deg);
+	animation: xp-burst-left 5s ease-in-out infinite;
+}
+
+.xp-glass-right {
+	right: 34%;
+	transform-origin: 50% 100%;
+	transform: translateX(-4cqw) rotate(-14deg);
+	animation: xp-burst-right 5s ease-in-out infinite;
+}
+
+.xp-spark {
+	position: absolute;
+	top: 26%;
+	left: 50%;
+	color: var(--xp-gold);
+	font-size: 6cqw;
+	line-height: 1;
+	text-shadow: 0 0 2cqw rgba(255, 212, 107, 0.9);
+	transform: translateX(-50%);
+	animation: xp-burst-spark 5s ease-out infinite;
+}
+
+.xp-thumbs > span {
+	position: absolute;
+	bottom: 6%;
+	left: calc(4% + var(--i) * 0.9cqw);
+	width: 9cqw;
+	height: 6cqw;
+	border: 0.3cqw solid #fff;
+	border-radius: 0.6cqw;
+	background: linear-gradient(#5a3722, #2b1912);
+	box-shadow: 0 0.5cqw 1cqw rgba(0, 0, 0, 0.5);
+	animation: xp-burst-thumb 5s ease-out infinite;
+	animation-delay: calc(var(--i) * 0.18s);
+}
+
+.xp-thumbs > span:nth-child(1) {
+	--i: 0;
+}
+
+.xp-thumbs > span:nth-child(2) {
+	--i: 1;
+}
+
+.xp-thumbs > span:nth-child(3) {
+	--i: 2;
+}
+
+.xp-thumbs > span:nth-child(4) {
+	--i: 3;
+}
+
+.xp-thumbs > span:nth-child(5) {
+	--i: 4;
+}
+
+.xp-label-count {
+	top: auto;
+	bottom: 13%;
+	left: 15%;
+	background-color: var(--xp-focus);
+	color: #1d1300;
+	animation: xp-burst-count 5s ease-out infinite;
+}
+
+@keyframes xp-burst-left {
+	0%,
+	12% {
+		transform: translateX(-6cqw) rotate(0);
+	}
+
+	40%,
+	62% {
+		transform: translateX(4cqw) rotate(14deg);
+	}
+
+	90%,
+	100% {
+		transform: translateX(-6cqw) rotate(0);
+	}
+}
+
+@keyframes xp-burst-right {
+	0%,
+	12% {
+		transform: translateX(6cqw) rotate(0);
+	}
+
+	40%,
+	62% {
+		transform: translateX(-4cqw) rotate(-14deg);
+	}
+
+	90%,
+	100% {
+		transform: translateX(6cqw) rotate(0);
+	}
+}
+
+@keyframes xp-burst-spark {
+	0%,
+	38% {
+		opacity: 0;
+		transform: translateX(-50%) scale(0.3);
+	}
+
+	44% {
+		opacity: 1;
+		transform: translateX(-50%) scale(1.2);
+	}
+
+	60%,
+	100% {
+		opacity: 0;
+		transform: translateX(-50%) scale(1);
+	}
+}
+
+@keyframes xp-burst-thumb {
+	0%,
+	18% {
+		opacity: 0;
+		transform: translateY(-3cqw) scale(1.5);
+	}
+
+	24%,
+	86% {
+		opacity: 1;
+		transform: none;
+	}
+
+	96%,
+	100% {
+		opacity: 0;
+		transform: none;
+	}
+}
+
+@keyframes xp-burst-count {
+	0%,
+	42% {
+		opacity: 0;
+	}
+
+	48%,
+	90% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. Blue hour: sunset, blue hour, black night, with a timeline below.
+ * ------------------------------------------------------------------------ */
+.xp-blue .xp-sky-blue {
+	animation: xp-blue-blue 9s ease-in-out infinite;
+}
+
+.xp-blue .xp-sky-night {
+	opacity: 0;
+	animation: xp-blue-night 9s ease-in-out infinite;
+}
+
+.xp-blue .xp-windows,
+.xp-blue .xp-luminarie {
+	animation: xp-blue-lights 9s ease-in-out infinite;
+}
+
+.xp-timeline {
+	position: absolute;
+	bottom: 4%;
+	left: 6%;
+	right: 14%;
+	z-index: 5;
+	display: flex;
+	justify-content: space-between;
+	padding-top: 2cqw;
+	border-top: 0.3cqw solid rgba(255, 255, 255, 0.35);
+	color: rgba(255, 255, 255, 0.65);
+	font-size: 2.3cqw;
+}
+
+.xp-timeline > span:nth-child(2) {
+	color: var(--xp-focus);
+	font-weight: 700;
+}
+
+.xp-timeline > i {
+	position: absolute;
+	top: -1.2cqw;
+	left: 50%;
+	width: 2.1cqw;
+	height: 2.1cqw;
+	margin-left: -1.05cqw;
+	border-radius: 50%;
+	background-color: var(--xp-focus);
+	animation: xp-blue-dot 9s ease-in-out infinite;
+}
+
+@keyframes xp-blue-blue {
+	0%,
+	15% {
+		opacity: 0;
+	}
+
+	30%,
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes xp-blue-night {
+	0%,
+	60% {
+		opacity: 0;
+	}
+
+	75%,
+	95% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes xp-blue-lights {
+	0%,
+	15% {
+		opacity: 0.25;
+	}
+
+	30%,
+	95% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0.25;
+	}
+}
+
+@keyframes xp-blue-dot {
+	0%,
+	15% {
+		left: 4%;
+	}
+
+	30%,
+	60% {
+		left: 50%;
+	}
+
+	75%,
+	95% {
+		left: 94%;
+	}
+
+	100% {
+		left: 4%;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. Night mode: a shaky, dark handheld shot, then a steady 3 s exposure.
+ * ------------------------------------------------------------------------ */
+.xp-night .xp-shot {
+	transform: scale(1.05);
+	filter: blur(0) brightness(1.15);
+	animation: xp-night-shot 8s linear infinite;
+}
+
+.xp-ring {
+	position: absolute;
+	top: 7%;
+	right: 4%;
+	z-index: 5;
+	display: grid;
+	place-items: center;
+	width: 10cqw;
+	height: 10cqw;
+	opacity: 0;
+	color: #fff;
+	font-size: 2.6cqw;
+	animation: xp-night-ring-show 8s linear infinite;
+}
+
+.xp-ring > svg {
+	position: absolute;
+	inset: 0;
+	transform: rotate(-90deg);
+}
+
+.xp-ring circle {
+	fill: rgba(0, 0, 0, 0.5);
+	stroke: var(--xp-focus);
+	stroke-width: 3;
+	stroke-dasharray: 94.25;
+	stroke-dashoffset: 0;
+	animation: xp-night-ring 8s linear infinite;
+}
+
+.xp-night .xp-label-bad {
+	animation: xp-night-bad 8s linear infinite;
+}
+
+.xp-night .xp-label-good {
+	animation: xp-night-good 8s linear infinite;
+}
+
+@keyframes xp-night-shot {
+	0% {
+		transform: scale(1.05) translate(0, 0);
+		filter: blur(0.45cqw) brightness(0.6);
+	}
+
+	4% {
+		transform: scale(1.05) translate(0.6cqw, -0.4cqw);
+	}
+
+	8% {
+		transform: scale(1.05) translate(-0.5cqw, 0.3cqw);
+	}
+
+	12% {
+		transform: scale(1.05) translate(0.4cqw, 0.5cqw);
+	}
+
+	16% {
+		transform: scale(1.05) translate(-0.6cqw, -0.3cqw);
+	}
+
+	20% {
+		transform: scale(1.05) translate(0.3cqw, -0.5cqw);
+	}
+
+	24% {
+		transform: scale(1.05) translate(-0.4cqw, 0.4cqw);
+	}
+
+	28% {
+		transform: scale(1.05) translate(0.5cqw, 0.2cqw);
+	}
+
+	32% {
+		transform: scale(1.05) translate(-0.3cqw, -0.4cqw);
+		filter: blur(0.45cqw) brightness(0.6);
+	}
+
+	38%,
+	72% {
+		transform: scale(1.05) translate(0, 0);
+		filter: blur(0) brightness(0.6);
+	}
+
+	78%,
+	96% {
+		transform: scale(1.05) translate(0, 0);
+		filter: blur(0) brightness(1.15);
+	}
+
+	100% {
+		transform: scale(1.05) translate(0, 0);
+		filter: blur(0.45cqw) brightness(0.6);
+	}
+}
+
+@keyframes xp-night-ring-show {
+	0%,
+	36% {
+		opacity: 0;
+	}
+
+	40%,
+	74% {
+		opacity: 1;
+	}
+
+	78%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes xp-night-ring {
+	0%,
+	40% {
+		stroke-dashoffset: 94.25;
+	}
+
+	74%,
+	100% {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes xp-night-bad {
+	0%,
+	34% {
+		opacity: 1;
+	}
+
+	38%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes xp-night-good {
+	0%,
+	36% {
+		opacity: 0;
+	}
+
+	40%,
+	96% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 8. Grid & level: a tilted shot straightens, then the tree moves from the
+ *    centre onto the left third. The shot is wider than the screen so the
+ *    moves never show its edges.
+ * ------------------------------------------------------------------------ */
+.xmas-photo-page .xp-grid .xp-shot {
+	inset: -12% -30%;
+	transform: translateX(-10.4%);
+	animation: xp-grid-shot 8s ease-in-out infinite;
+}
+
+.xp-grid .xp-tree {
+	bottom: 12%;
+	left: 50%;
+	width: 14cqw;
+	height: 62%;
+	margin-left: -7cqw;
+	filter: drop-shadow(0 0 1cqw rgba(255, 212, 107, 0.5));
+}
+
+.xp-lines {
+	position: absolute;
+	inset: 0;
+	z-index: 4;
+	--line: rgba(255, 255, 255, 0.45);
+	background:
+		linear-gradient(90deg, transparent calc(33.33% - 0.1cqw), var(--line) 0 calc(33.33% + 0.1cqw), transparent 0 calc(66.67% - 0.1cqw), var(--line) 0 calc(66.67% + 0.1cqw), transparent 0),
+		linear-gradient(transparent calc(33.33% - 0.1cqw), var(--line) 0 calc(33.33% + 0.1cqw), transparent 0 calc(66.67% - 0.1cqw), var(--line) 0 calc(66.67% + 0.1cqw), transparent 0);
+}
+
+.xp-level {
+	position: absolute;
+	top: 50%;
+	left: 40%;
+	right: 40%;
+	z-index: 5;
+	height: 0.4cqw;
+	border-radius: 0.2cqw;
+	background-color: var(--xp-focus);
+	animation: xp-grid-level 8s ease-in-out infinite;
+}
+
+/* Percentages of the oversized shot: 10.4% of its 160% width is a sixth of
+   the screen, the distance from the centre to the left third. */
+@keyframes xp-grid-shot {
+	0%,
+	18% {
+		transform: translateX(0) rotate(-5deg);
+	}
+
+	36%,
+	48% {
+		transform: translateX(0) rotate(0);
+	}
+
+	64%,
+	92% {
+		transform: translateX(-10.4%) rotate(0);
+	}
+
+	100% {
+		transform: translateX(0) rotate(-5deg);
+	}
+}
+
+@keyframes xp-grid-level {
+	0%,
+	18% {
+		background-color: #fff;
+		transform: rotate(5deg);
+	}
+
+	36%,
+	92% {
+		background-color: var(--xp-focus);
+		transform: rotate(0);
+	}
+
+	100% {
+		background-color: #fff;
+		transform: rotate(5deg);
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 9. Reflections: the camera drops towards a puddle, which turns into a
+ *    mirror of the skyline. The shot is 160% tall; the screen first shows its
+ *    top, then its bottom.
+ * ------------------------------------------------------------------------ */
+.xmas-photo-page .xp-reflect .xp-shot {
+	inset: 0 0 auto;
+	height: 160%;
+	transform: translateY(-37.5%);
+	animation: xp-reflect-shot 7s ease-in-out infinite;
+}
+
+.xp-reflect .xp-skyline,
+.xp-reflect .xp-windows {
+	bottom: 50%;
+	height: 35%;
+}
+
+.xp-puddle {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	overflow: hidden;
+	background-color: #0b1220;
+}
+
+.xp-mirror {
+	position: absolute;
+	inset: 0;
+	opacity: 0.6;
+	transform: scaleY(-1);
+}
+
+.xp-mirror .xp-skyline,
+.xp-mirror .xp-windows {
+	bottom: 0;
+	height: 70%;
+}
+
+.xp-ripples {
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(rgba(255, 255, 255, 0.07) 0 0.25cqw, transparent 0.25cqw 2.4cqw);
+	animation: xp-reflect-ripples 3s linear infinite;
+}
+
+.xp-reflect .xp-label {
+	animation: xp-reflect-label 7s ease-in-out infinite;
+}
+
+@keyframes xp-reflect-shot {
+	0%,
+	22% {
+		transform: translateY(0);
+	}
+
+	55%,
+	90% {
+		transform: translateY(-37.5%);
+	}
+
+	100% {
+		transform: translateY(0);
+	}
+}
+
+@keyframes xp-reflect-ripples {
+	to {
+		background-position: 0 2.65cqw;
+	}
+}
+
+@keyframes xp-reflect-label {
+	0%,
+	18% {
+		opacity: 0;
+	}
+
+	26%,
+	55% {
+		opacity: 1;
+	}
+
+	62%,
+	100% {
+		opacity: 0;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 10. Light trails: cars pass as dots, then the long exposure draws their
+ *     paths as lines of light.
+ * ------------------------------------------------------------------------ */
+.xp-car {
+	position: absolute;
+	left: 0;
+	width: 4cqw;
+	height: 1cqw;
+}
+
+.xp-car::before,
+.xp-car::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	width: 1cqw;
+	height: 1cqw;
+	border-radius: 50%;
+	background-color: currentColor;
+	box-shadow: 0 0 1.2cqw 0.3cqw currentColor;
+}
+
+.xp-car::before {
+	left: 0;
+}
+
+.xp-car::after {
+	right: 0;
+}
+
+.xp-car-white {
+	bottom: 10%;
+	color: #fff7dd;
+	animation: xp-trails-white 1.8s linear infinite;
+}
+
+.xp-car-red {
+	bottom: 4.5%;
+	color: #ff4d4d;
+	animation: xp-trails-red 2.3s linear infinite;
+}
+
+.xp-trail {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 0.7cqw;
+	border-radius: 0.35cqw;
+}
+
+.xp-trail-white {
+	bottom: calc(10% + 0.15cqw);
+	background: linear-gradient(90deg, transparent, rgba(255, 247, 221, 0.95) 15% 85%, transparent);
+	box-shadow: 0 0 1.4cqw rgba(255, 240, 200, 0.8);
+	transform-origin: 0 50%;
+	animation: xp-trails-grow 6s ease-in-out infinite;
+}
+
+.xp-trail-red {
+	bottom: calc(4.5% + 0.15cqw);
+	background: linear-gradient(90deg, transparent, rgba(255, 77, 77, 0.95) 15% 85%, transparent);
+	box-shadow: 0 0 1.4cqw rgba(255, 77, 77, 0.8);
+	transform-origin: 100% 50%;
+	animation: xp-trails-grow 6s ease-in-out infinite;
+}
+
+.xp-trails .xp-label-bad {
+	background-color: rgba(0, 0, 0, 0.55);
+	animation: xp-trails-bad 6s ease-in-out infinite;
+}
+
+.xp-trails .xp-label-good {
+	animation: xp-trails-good 6s ease-in-out infinite;
+}
+
+@keyframes xp-trails-white {
+	from {
+		transform: translateX(-6cqw);
+	}
+
+	to {
+		transform: translateX(106cqw);
+	}
+}
+
+@keyframes xp-trails-red {
+	from {
+		transform: translateX(106cqw);
+	}
+
+	to {
+		transform: translateX(-6cqw);
+	}
+}
+
+@keyframes xp-trails-grow {
+	0%,
+	42% {
+		opacity: 0;
+		transform: scaleX(0);
+	}
+
+	46% {
+		opacity: 1;
+	}
+
+	70%,
+	92% {
+		opacity: 1;
+		transform: scaleX(1);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scaleX(1);
+	}
+}
+
+@keyframes xp-trails-bad {
+	0%,
+	40% {
+		opacity: 1;
+	}
+
+	45%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes xp-trails-good {
+	0%,
+	42% {
+		opacity: 0;
+	}
+
+	47%,
+	94% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}

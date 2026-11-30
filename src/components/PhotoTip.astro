@@ -1,0 +1,26 @@
+---
+// One numbered tip: a small animated "viewfinder" that shows the idea, then the
+// explanation. The animation is decorative (the text says it all), so it is
+// hidden from assistive technologies.
+interface Props {
+	number: number;
+	title: string;
+}
+
+const { number, title } = Astro.props;
+---
+
+<section class="photo-tip">
+	<figure class="photo-tip-demo" aria-hidden="true">
+		<div class="vf">
+			<div class="vf-screen">
+				<slot name="demo" />
+			</div>
+		</div>
+	</figure>
+	<h3>
+		<span class="photo-tip-number">{String(number).padStart(2, "0")}</span>
+		{title}
+	</h3>
+	<slot />
+</section>

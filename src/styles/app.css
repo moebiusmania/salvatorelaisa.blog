@@ -16,6 +16,7 @@
 @import "../components/Outdated.css";
 @import "../components/PWAInstallBanner.css";
 @import "../components/Pagination.css";
+@import "../components/PhotoTip.css";
 @import "../components/PostPreview.css";
 @import "../components/PostsList.css";
 @import "../components/Published.css";
@@ -42,3 +43,4 @@
 @import "./pages/tag-page.css";
 @import "./pages/tags-page.css";
 @import "./pages/xmas-page.css";
+@import "./pages/xmas-photo-page.css";

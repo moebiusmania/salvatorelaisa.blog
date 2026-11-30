@@ -1,0 +1,281 @@
+---
+import PhotoTip from "../../../components/PhotoTip.astro";
+import Tip from "../../../components/Tip.astro";
+import Base from "../../../layouts/Base.astro";
+import { SITE_TITLE } from "../../../utils/config.ts";
+
+const title = "Foto di Natale con lo smartphone";
+const description =
+	"Consigli pratici per fotografare con il telefono feste, cenoni, alberi illuminati e città addobbate durante le feste di Natale.";
+---
+
+<Base metaTitle={`${SITE_TITLE} - ${title}`} metaDescription={description}>
+	<article class="content xmas-photo-page">
+		<p class="xp-back"><a href="/events/xmas/">← Dicembre 2026</a></p>
+		<h1>{title} 📱</h1>
+
+		<p>
+			Le feste sono piene di luci, ma anche di buio: cenoni a lume di candela,
+			alberi pieni di lucine, città addobbate che si accendono dopo il tramonto.
+			Situazioni bellissime e allo stesso tempo difficili da fotografare,
+			soprattutto con il telefono.
+		</p>
+		<p>
+			Qui ho raccolto un po' di consigli pratici, pensati per lo smartphone e
+			divisi tra feste in casa e paesaggi urbani. Ogni consiglio ha una piccola
+			animazione che mostra l'idea.
+		</p>
+
+		<h2><span aria-hidden="true">🎉</span> Feste e cenoni</h2>
+
+		<PhotoTip number={1} title="Pulisci l'obiettivo">
+			<div slot="demo" class="xp-lens">
+				<div class="xp-shot">
+					<div class="xp-room"></div>
+					<div class="xp-garland"></div>
+					<div class="xp-tree"></div>
+					<div class="xp-table"></div>
+				</div>
+				<div class="xp-haze"></div>
+				<div class="xp-cloth"></div>
+			</div>
+			<p>
+				Sembra banale, ma è il consiglio che fa più differenza. L'obiettivo del
+				telefono passa la giornata tra tasche e dita: basta un'impronta per
+				trasformare ogni lucina in un alone lattiginoso e togliere nitidezza a
+				tutta la foto. Prima di scattare passalo su un panno morbido, o sulla
+				maglietta (pulita 😄).
+			</p>
+		</PhotoTip>
+
+		<PhotoTip number={2} title="Spegni il flash, usa le luci della festa">
+			<div slot="demo" class="xp-flash">
+				<div class="xp-room"></div>
+				<div class="xp-garland"></div>
+				<div class="xp-dark"></div>
+				<div class="xp-person"></div>
+				<div class="xp-pop"></div>
+				<span class="xp-label xp-label-bad">⚡︎ Flash</span>
+				<span class="xp-label xp-label-good">Luce ambiente</span>
+			</div>
+			<p>
+				Il flash dello smartphone è piccolo e attaccato all'obiettivo: appiattisce
+				i volti, li sbianca, crea ombre dure e manda lo sfondo nel buio,
+				cancellando proprio l'atmosfera che volevi catturare. Meglio sfruttare le
+				luci che ci sono già: lampade, candele, l'albero. Avvicina le persone alla
+				luce più calda della stanza e lascia che il telefono faccia il resto.
+			</p>
+		</PhotoTip>
+
+		<PhotoTip number={3} title="Tocca per mettere a fuoco, poi abbassa l'esposizione">
+			<div slot="demo" class="xp-expo">
+				<div class="xp-shot">
+					<div class="xp-room"></div>
+					<div class="xp-garland"></div>
+					<div class="xp-tree"></div>
+					<div class="xp-table"></div>
+				</div>
+				<span class="xp-tap"></span>
+				<span class="xp-focus"><span class="xp-sun"></span></span>
+			</div>
+			<p>
+				Con tante luci forti in una stanza buia il telefono tende a
+				sovraesporre: le lucine diventano macchie bianche e i colori spariscono.
+				Tocca lo schermo sul soggetto per mettere a fuoco, poi trascina verso il
+				basso il cursore dell'esposizione (il piccolo sole accanto al riquadro)
+				finché le lampadine non tornano colorate.
+			</p>
+			<p>
+				Su iPhone, tenendo premuto sul soggetto blocchi messa a fuoco ed
+				esposizione (<em>Blocco AE/AF</em>); su Android il cursore compare di
+				solito accanto al riquadro, oppure lo trovi nella modalità Pro.
+			</p>
+		</PhotoTip>
+
+		<PhotoTip number={4} title="Modalità Ritratto per il bokeh delle lucine">
+			<div slot="demo" class="xp-bokeh">
+				<div class="xp-room"></div>
+				<div class="xp-dots xp-dots-sharp"></div>
+				<div class="xp-dots xp-dots-soft"></div>
+				<div class="xp-bauble"></div>
+				<span class="xp-label xp-label-mode">Ritratto</span>
+			</div>
+			<p>
+				Le lucine sullo sfondo sono perfette per il <em>bokeh</em>, quei cerchi
+				morbidi e colorati che fanno risaltare il soggetto. Con la modalità
+				Ritratto il telefono sfoca lo sfondo al posto tuo: funziona con le
+				persone, ma anche con una pallina dell'albero o un bicchiere. Più lo
+				sfondo è lontano dal soggetto, più l'effetto è credibile: tieni le luci
+				ad almeno un paio di metri.
+			</p>
+		</PhotoTip>
+
+		<PhotoTip number={5} title="Raffica per i momenti che durano un attimo">
+			<div slot="demo" class="xp-burst">
+				<div class="xp-room"></div>
+				<div class="xp-garland"></div>
+				<span class="xp-glass xp-glass-left"></span>
+				<span class="xp-glass xp-glass-right"></span>
+				<span class="xp-spark">✦</span>
+				<div class="xp-thumbs">
+					<span></span><span></span><span></span><span></span><span></span>
+				</div>
+				<span class="xp-label xp-label-count">×12</span>
+			</div>
+			<p>
+				Brindisi, regali scartati, bambini che corrono: i momenti migliori durano
+				un istante e in casa la luce è poca, quindi il rischio di foto mosse è
+				alto. Usa la raffica (su iPhone trascina il pulsante di scatto verso
+				sinistra, su molti Android basta tenerlo premuto) e scegli con calma lo
+				scatto migliore. Anche le Live Photo e le foto in movimento aiutano:
+				il fotogramma principale lo puoi cambiare dopo.
+			</p>
+		</PhotoTip>
+
+		<h2><span aria-hidden="true">🏙️</span> Città e luminarie</h2>
+
+		<PhotoTip number={6} title="Esci all'ora blu">
+			<div slot="demo" class="xp-blue">
+				<div class="xp-sky xp-sky-sunset"></div>
+				<div class="xp-sky xp-sky-blue"></div>
+				<div class="xp-sky xp-sky-night"></div>
+				<div class="xp-skyline"></div>
+				<div class="xp-windows"></div>
+				<div class="xp-street"></div>
+				<div class="xp-luminarie"></div>
+				<div class="xp-timeline">
+					<span>tramonto</span><span>ora blu</span><span>notte</span><i></i>
+				</div>
+			</div>
+			<p>
+				Il momento migliore per le luminarie non è la notte fonda, ma la mezz'ora
+				dopo il tramonto: il cielo è ancora di un blu profondo, le luci della
+				città sono già accese e il telefono ha abbastanza luce per scatti puliti.
+				Più tardi il cielo diventa nero, il contrasto con le luci è troppo forte e
+				compare il rumore. A dicembre il sole tramonta presto: verso le 17 sei già
+				nel momento giusto.
+			</p>
+		</PhotoTip>
+
+		<PhotoTip number={7} title="Appoggiati e lascia lavorare la modalità Notte">
+			<div slot="demo" class="xp-night">
+				<div class="xp-shot">
+					<div class="xp-sky xp-sky-night"></div>
+					<div class="xp-skyline"></div>
+					<div class="xp-windows"></div>
+					<div class="xp-street"></div>
+					<div class="xp-luminarie"></div>
+				</div>
+				<span class="xp-ring">
+					<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"></circle></svg>
+					<b>3s</b>
+				</span>
+				<span class="xp-label xp-label-bad">A mano libera</span>
+				<span class="xp-label xp-label-good">☾ Appoggiato</span>
+			</div>
+			<p>
+				Al buio il telefono allunga i tempi e unisce più scatti in uno: è la
+				modalità Notte, che si attiva da sola quando serve. Funziona però solo
+				se il telefono resta fermo: a mano libera ogni piccolo movimento diventa
+				mosso. Appoggialo su un muretto, un palo o una panchina, oppure tienilo
+				con due mani e i gomiti stretti al corpo.
+			</p>
+			<p>
+				Quando il telefono capisce di essere stabile, molti modelli propongono
+				tempi molto più lunghi, fino a 10 o 30 secondi. Usa il timer da 3
+				secondi, così toccando il pulsante non muovi l'inquadratura.
+			</p>
+		</PhotoTip>
+
+		<PhotoTip number={8} title="Griglia, livella e regola dei terzi">
+			<div slot="demo" class="xp-grid">
+				<div class="xp-shot">
+					<div class="xp-sky xp-sky-blue"></div>
+					<div class="xp-skyline"></div>
+					<div class="xp-windows"></div>
+					<div class="xp-street"></div>
+					<div class="xp-tree"></div>
+				</div>
+				<div class="xp-lines"></div>
+				<span class="xp-level"></span>
+			</div>
+			<p>
+				Nelle foto di città le linee contano: palazzi, strade, file di luci.
+				Attiva la griglia nelle impostazioni della fotocamera (su iPhone anche la
+				<em>Livella</em>): ti aiuta a tenere l'orizzonte dritto ed evitare
+				palazzi che sembrano cadere. Poi prova a non mettere sempre il soggetto al
+				centro: sposta l'albero della piazza su una delle linee verticali, è la
+				regola dei terzi, e la foto respira di più.
+			</p>
+		</PhotoTip>
+
+		<PhotoTip number={9} title="Cerca i riflessi">
+			<div slot="demo" class="xp-reflect">
+				<div class="xp-shot">
+					<div class="xp-sky xp-sky-blue"></div>
+					<div class="xp-skyline"></div>
+					<div class="xp-windows"></div>
+					<div class="xp-puddle">
+						<div class="xp-mirror">
+							<div class="xp-sky xp-sky-blue"></div>
+							<div class="xp-skyline"></div>
+							<div class="xp-windows"></div>
+						</div>
+						<div class="xp-ripples"></div>
+					</div>
+				</div>
+				<span class="xp-label">↓ Vicino all'acqua</span>
+			</div>
+			<p>
+				Pozzanghere, vetrine, fontane e fiumi raddoppiano le luci gratis. Il
+				trucco è abbassarsi: porta il telefono a pochi centimetri dall'acqua
+				(capovolto, così l'obiettivo è ancora più vicino alla superficie) e una
+				piccola pozza diventa uno specchio enorme. Dopo una pioggia la città dà
+				il meglio di sé.
+			</p>
+		</PhotoTip>
+
+		<PhotoTip number={10} title="Scie luminose con le Live Photo">
+			<div slot="demo" class="xp-trails">
+				<div class="xp-sky xp-sky-night"></div>
+				<div class="xp-skyline"></div>
+				<div class="xp-windows"></div>
+				<div class="xp-street"></div>
+				<span class="xp-trail xp-trail-white"></span>
+				<span class="xp-trail xp-trail-red"></span>
+				<span class="xp-car xp-car-white"></span>
+				<span class="xp-car xp-car-red"></span>
+				<span class="xp-label xp-label-bad">Live</span>
+				<span class="xp-label xp-label-good">Esposizione lunga</span>
+			</div>
+			<p>
+				Le auto che passano sotto le luminarie possono diventare scie di luce
+				anche senza app particolari. Su iPhone scatta una Live Photo, poi apri la
+				foto, tocca il menu <em>Live</em> e scegli <em>Esposizione lunga</em>. Su
+				Android cerca una modalità come <em>Esposizione lunga</em> o
+				<em>Light painting</em>: il nome cambia a seconda del produttore, di
+				solito è tra le modalità Pro o Altro. Anche qui serve un appoggio stabile:
+				solo le luci si devono muovere.
+			</p>
+		</PhotoTip>
+
+		<h2><span aria-hidden="true">✨</span> Dopo lo scatto</h2>
+		<ul>
+			<li>Raddrizza e ritaglia: l'editor del telefono basta e avanza.</li>
+			<li>
+				Se la foto è venuta troppo fredda scalda un po' i toni: le luci di Natale
+				sono calde.
+			</li>
+			<li>
+				Non esagerare con nitidezza e saturazione: le lucine diventano finte in
+				un attimo.
+			</li>
+			<li>Fai una selezione: di trenta scatti del brindisi ne basta uno, quello giusto.</li>
+		</ul>
+
+		<p>Buone feste e buone foto! 🎄</p>
+
+		<hr />
+	</article>
+	<Tip />
+</Base>

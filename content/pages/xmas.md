@@ -37,6 +37,10 @@ sections:
   - heading: Photo Tips
     icon: 📷
     items:
+      - title: Foto di Natale con lo smartphone
+        badge: 🇮🇹
+        url: /events/xmas/photo-tips/
+        featured: true
       - title: Winter Photography Tips
         badge: 🇬🇧
         url: https://www.digitalphotomentor.com/winter-holiday-photography-tips/

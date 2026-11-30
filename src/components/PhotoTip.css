@@ -1,0 +1,81 @@
+.photo-tip {
+	margin: var(--sp-6) 0;
+}
+
+.photo-tip h3 {
+	display: flex;
+	align-items: baseline;
+	gap: 0.6rem;
+	margin: 0 0 var(--sp-2);
+}
+
+.photo-tip-demo {
+	margin: 0 0 var(--sp-3);
+}
+
+.photo-tip-number {
+	flex: none;
+	padding: 0.1rem 0.55rem;
+	border-radius: 999px;
+	background-color: var(--primary);
+	color: var(--bg);
+	font-family: var(--font-sans);
+	font-size: 0.8rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	transform: translateY(-0.15rem);
+}
+
+/* A phone held sideways: dark body, rounded screen, shutter button on the
+   right. The screen is a size container, so the scenes inside scale with it
+   through cqw units. */
+.vf {
+	position: relative;
+	max-width: 34rem;
+	aspect-ratio: 16 / 9;
+	margin-inline: auto;
+	padding: 0.45rem;
+	border-radius: 1.5rem;
+	background-color: #12161b;
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+		0 12px 30px -14px rgba(0, 0, 0, 0.5);
+}
+
+.vf-screen {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 1.1rem;
+	background-color: #0b0f14;
+	container-type: inline-size;
+	isolation: isolate;
+	font-family: var(--font-sans);
+	line-height: 1.2;
+}
+
+.vf-screen::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 2.5cqw;
+	z-index: 10;
+	width: 6cqw;
+	aspect-ratio: 1;
+	border: 0.5cqw solid rgba(255, 255, 255, 0.85);
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.15);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+/* Every scene is built so that its resting state is the "after" picture, so
+   reduced-motion users still see what the tip is about. */
+@media (prefers-reduced-motion: reduce) {
+	.vf-screen *,
+	.vf-screen *::before,
+	.vf-screen *::after {
+		animation: none !important;
+	}
+}
