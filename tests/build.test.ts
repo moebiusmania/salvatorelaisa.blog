@@ -151,7 +151,9 @@ describe("site build", () => {
 		expect(html).toContain("Musica/Playlists");
 		expect(html).toContain('href="/downloads/demo/snow-fall.html"');
 		expect(html).toContain('href="/downloads/demo/light-string.html"');
-		expect(html).toContain('href="/events/xmas/photo-tips/"');
+		// Internal links open in the same tab, external ones in a new tab.
+		expect(html).toMatch(/<a [^>]*href="\/events\/xmas\/photo-tips\/">/);
+		expect(html).toMatch(/<a [^>]*href="https:\/\/www\.youtube\.com\/[^"]*" target="_blank"/);
 	});
 
 	it("renders the xmas photo tips page", async () => {
