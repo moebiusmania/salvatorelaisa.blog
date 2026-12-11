@@ -1,0 +1,65 @@
+.about-stack__legend {
+	margin: calc(var(--sp-2) * -1) 0 var(--sp-3);
+	color: var(--secondary);
+}
+
+.about-stack__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-1);
+	margin-bottom: var(--sp-4);
+
+	&[hidden] {
+		display: none;
+	}
+
+	& button {
+		padding: 0.3rem 0.75rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--text);
+		font: inherit;
+		font-size: 0.9375rem;
+		cursor: pointer;
+
+		&:hover {
+			border-color: var(--secondary);
+		}
+
+		/* Tinted, not filled: text on a --primary fill fails contrast in some
+		   seasonal themes, while body text on a light tint passes in all. */
+		&[aria-pressed="true"] {
+			border-color: var(--primary);
+			background: color-mix(in srgb, var(--primary) 14%, transparent);
+			color: var(--text-base-content);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--primary);
+			outline-offset: 2px;
+		}
+	}
+}
+
+.about-stack__count {
+	margin-left: 0.15rem;
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.7;
+}
+
+/* The technologies run as one line of words in the display serif. */
+.about-stack__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.1em 0.6em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-family: var(--font-serif);
+	font-size: clamp(1.375rem, 2.5vw + 0.75rem, 2rem);
+	font-weight: 500;
+	line-height: 1.3;
+	color: var(--text-base-content);
+}
