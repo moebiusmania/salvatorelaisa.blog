@@ -2,7 +2,7 @@
   "name": "salvatorelaisa.blog",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "bun --bun astro dev --port 3000 --host",
     "dev:drafts": "BLOG_DRAFTS=true bun --bun astro dev --port 3000",
@@ -22,14 +22,18 @@
     "@astrojs/markdown-remark": "7.4.0",
     "@preact/signals-core": "1.15.0",
     "alpinejs": "3.17.6",
-    "astro": "7.5.0",
+    "astro": "7.5.5",
     "unist-util-visit": "5.2.0"
   },
   "devDependencies": {
     "@types/alpinejs": "3.17.0",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/mdast": "4.0.4",
     "sharp": "0.35.6",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
   }
 }
